@@ -1,0 +1,43 @@
+name: Model support request
+description: Request support or verification for a Hugging Face embedding model.
+title: "[model] "
+labels: ["model"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: "BAAI/bge-small-en-v1.5"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this model?
+      description: Include use case, popularity, language/domain, or quality reason.
+    validations:
+      required: true
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Architecture type, if known
+      options:
+        - Encoder / BERT-style
+        - Decoder / LLM-style
+        - Unknown
+  - type: dropdown
+    id: pooling
+    attributes:
+      label: Pooling type, if known
+      options:
+        - Mean pooling
+        - CLS pooling
+        - Last-token pooling
+        - Unknown
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What have you tried?
+      description: Include command output if provisioning or TensorRT compilation fails.
+      render: text
+

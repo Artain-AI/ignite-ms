@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a reproducible IgniteMS bug.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include the exact command, model, runtime, and error output. GPU/TensorRT issues are hard to diagnose without environment details.
+  - type: input
+    id: version
+    attributes:
+      label: IgniteMS version or commit
+      placeholder: "v1.1.0 or commit SHA"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Docker
+        - Native
+        - Rust library
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: "intfloat/e5-small-v2"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, GPU, driver, CUDA, TensorRT, Docker image if applicable.
+      placeholder: |
+        OS:
+        GPU:
+        NVIDIA driver:
+        CUDA:
+        TensorRT:
+        Docker image:
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      render: bash
+      placeholder: "python3 benchmark.py --mode native --model e5-small-v2"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and logs
+      render: text
+    validations:
+      required: true
+

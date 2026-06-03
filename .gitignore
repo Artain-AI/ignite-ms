@@ -1,0 +1,26 @@
+target/
+.DS_Store
+__pycache__/
+*.pyc
+
+.env
+
+*.engine
+*.onnx
+*.so
+*.dylib
+
+*.npy
+*.bin
+*.log
+ignite-ms-data/
+ignite-ms-bench-cache/
+
+.vscode/
+.idea/
+
+# AI tooling — never publish
+.claude/
+.claude-bedrock/
+.opencode/
+opencode.json

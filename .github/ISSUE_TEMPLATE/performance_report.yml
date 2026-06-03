@@ -1,0 +1,71 @@
+name: Performance report
+description: Report a benchmark result or suspected performance regression.
+title: "[perf] "
+labels: ["performance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Performance depends heavily on model, text length, bucket profile, vocab cache, TensorRT version, and GPU count.
+  - type: input
+    id: version
+    attributes:
+      label: IgniteMS version or commit
+      placeholder: "v1.1.0 or commit SHA"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: "intfloat/e5-small-v2"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      placeholder: "8x A100 40GB, H100, L40S, etc."
+    validations:
+      required: true
+  - type: textarea
+    id: runtime
+    attributes:
+      label: Runtime
+      description: Include Docker/native, driver, CUDA, TensorRT, Docker image if applicable.
+      placeholder: |
+        Mode:
+        NVIDIA driver:
+        CUDA:
+        TensorRT:
+        Docker image:
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Benchmark command
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: dataset
+    attributes:
+      label: Dataset shape
+      description: Include number of texts, average/typical text length, and whether this is MSMARCO or custom data.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results and telemetry
+      description: Paste throughput, tokens/sec, batch fill, cache hit rate, and any telemetry JSON.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Comparison point
+      description: If this is a regression, include the previous commit/version and previous result.
+
