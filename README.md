@@ -7,7 +7,7 @@
 
 *357,893 msg/s sustained in production with workload-specific tuning.*
 
-IgniteMS is a batch text embedding engine. Rust, native TensorRT, no Python at runtime. You give it text, it gives you embeddings.
+IgniteMS is a batch text embedding engine. Rust, native TensorRT, no Python at runtime. It turns large volume of texts into embeddings.
 
 Use it for workloads where millions of texts need embeddings quickly: vector DB reindexing, search rebuilds after model swaps, corpus-scale processing.
 
@@ -56,13 +56,13 @@ For cost context: at ~$12.68/hr p4d spot pricing, this production run cost about
 
 ## Why it's fast
 
-No single trick. Just removing waste everywhere:
+Multiple bottlenecks were removed:
 
 - **TensorRT** compiles kernels specific to the GPU architecture and batch shape. Not generic ONNX or PyTorch.
 - **Bucketed batching** groups texts by token length so you're not padding a 6-token string to 512.
 - **CPU-side pipeline** keeps tokenization, batching, and GPU dispatch moving together without waiting on each other.
-- **Rust end-to-end.** No GIL, no Python request path, no HTTP serialization at runtime.
-- **Multi-GPU in one process.** Lock-free work stealing across GPUs. Most serving stacks run one container per GPU and glue them together with HTTP. We don't.
+- **Rust end-to-end.** Removed GIL, Python request path, and HTTP serialization at runtime.
+- **Multi-GPU in one process.** All GPUs run in one process via lock-free queue, instead of the common one-container-per-GPU setup working together over HTTP.
 - **Engine caching.** TRT engines compile once and get reused until something actually changes (model, runtime version, or batch profile).
 
 ## Quickstart

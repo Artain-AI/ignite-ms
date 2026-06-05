@@ -148,18 +148,12 @@ Things that affect results:
 
 ## What makes it faster than TEI
 
-TEI is a solid embedding server designed for online serving. IgniteMS is a batch engine designed for offline throughput. They're built for different jobs.
+TEI is a solid embedding server designed for online serving using HTTP.
+IgniteMS is a batch engine designed for offline throughput.
 
 1. **TensorRT inference.** Compiled and fused kernels for the specific GPU architecture and batch shape. Not generic runtime dispatch.
-
 2. **Batching strategy.** We minimize wasted compute per batch. TEI batches dynamically for latency; we batch for throughput.
-
 3. **CPU-GPU co-optimization.** The full pipeline from tokenization through GPU dispatch is tuned as one system. At 8 GPUs the CPU side matters as much as kernel speed.
-
 4. **No network stack.** Reads from disk, writes to disk. No HTTP, no request parsing, no serialization overhead.
-
 5. **Multi-GPU in one process.** One process, N GPUs, shared memory. No per-GPU container orchestration.
-
 6. **Engine caching.** TRT engines compile once and persist across runs. Cached starts are seconds, not minutes.
-
-TEI is an online server you hit with HTTP requests. IgniteMS is a batch engine you point at data. For offline corpus work, that's the difference that matters.
